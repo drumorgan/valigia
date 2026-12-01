@@ -272,39 +272,23 @@ export function logout() {
 export function renderLoginScreen(container, onSuccess) {
   container.innerHTML = `
     <div class="login-card">
-      <h2 class="login-title">Enter Your API Key</h2>
-      <p class="login-desc">
-        Your key is validated, then <strong>encrypted with AES-256</strong> and
-        stored server-side. It is never saved in your browser.
-      </p>
-      <a href="https://www.torn.com/preferences.php#tab=api?step=addNewKey&user=basic,perks,bazaar&torn=items&market=bazaar,itemmarket&title=Valigia"
-         target="_blank" rel="noopener" class="create-key-btn">Create a Custom Key on Torn</a>
-      <p class="login-hint login-hint--sub">
-        Only shares your name, perks, bazaar listings, and item market prices. Nothing else.
-      </p>
-      <a href="https://www.torn.com/preferences.php#tab=api"
-         target="_blank" rel="noopener" class="find-key-btn">Already have a Valigia key? Find it on Torn →</a>
-      <div class="login-input-row">
-        <input
-          type="password"
-          id="api-key-input"
-          class="login-input"
-          placeholder="Paste your Torn API key"
-          autocomplete="off"
-          spellcheck="false"
-        />
-        <button id="login-btn" class="login-btn">Connect</button>
+      <h2 class="login-title">Welcome to Valigia</h2>
+      <p class="gv-intro">Enter your GiroVagabondo Suite Key once — we'll remember you so you can jump straight in next time.</p>
+      <form id="login-form" class="gv-key-form" autocomplete="off" onsubmit="return false">
+        <input type="text" id="api-key-input" class="gv-key-input" placeholder="Your Torn API key" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <button type="button" id="login-btn" class="gv-look-up">Look Up</button>
+      </form>
+      <a href="https://www.torn.com/preferences.php#tab=api" target="_blank" rel="noopener" class="gv-find-key">Already have your Suite Key? Find it on Torn &rarr;</a>
+      <p class="gv-key-note">Need a key? <a href="https://girovagabondo.com/#suite-key" target="_blank" rel="noopener">Create your GiroVagabondo Suite Key</a> — one key for every GiroVagabondo app. Your key is sent to our server once, encrypted with AES-256-GCM, and stored so you can auto-login. Your browser only holds an opaque session token — not the key itself. Sign Out wipes the server-side copy. See our <a href="#api-tos">API Terms of Service</a> below.</p>
+      <div class="gv-tos" id="api-tos">
+        <p class="gv-tos-title">API Terms of Service</p>
+        <div class="gv-tos-scroll">
+          <table class="gv-tos-table">
+            <thead><tr><th>Data Storage</th><th>Data Sharing</th><th>Purpose of Use</th><th>Key Storage &amp; Sharing</th><th>Key Access Level</th></tr></thead>
+            <tbody><tr><td data-label="Data Storage">Persistent — your player ID and name; prices you scan are pooled for everyone without your name attached</td><td data-label="Data Sharing">Not shared. Price observations are pooled anonymously for all Valigia users</td><td data-label="Purpose of Use">Public community tool (travel and bazaar arbitrage)</td><td data-label="Key Storage &amp; Sharing">Encrypted at rest (AES-256-GCM) server-side so returning visitors can auto-login / Not shared. Browser holds only an opaque session token; the raw key is never stored client-side. Sign Out deletes the server-side copy.</td><td data-label="Key Access Level">GiroVagabondo Suite Key (Custom). Valigia reads only: user → basic, perks, bazaar; torn → items; market → bazaar, itemmarket</td></tr></tbody>
+          </table>
+        </div>
       </div>
-      <details class="login-tos">
-        <summary>How your key is handled</summary>
-        <ul>
-          <li>Your key is sent once to our server to verify it with Torn</li>
-          <li>It is then encrypted (AES-256-GCM) with a server-side secret and stored</li>
-          <li>Only your player ID is saved in your browser</li>
-          <li>Your key is decrypted server-side only when making Torn API calls</li>
-          <li>You can revoke your key on Torn at any time to invalidate it</li>
-        </ul>
-      </details>
     </div>
   `;
 
@@ -313,13 +297,13 @@ export function renderLoginScreen(container, onSuccess) {
 
   async function doLogin() {
     btn.disabled = true;
-    btn.textContent = 'Validating\u2026';
+    btn.textContent = 'Checking\u2026';
     const result = await handleLogin(input.value);
     if (result) {
       onSuccess(result);
     } else {
       btn.disabled = false;
-      btn.textContent = 'Connect';
+      btn.textContent = 'Look Up';
     }
   }
 

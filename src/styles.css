@@ -3774,3 +3774,32 @@ tr.row--negative td {
   white-space: pre-wrap;
   word-break: break-all;
 }
+
+/* ============ GiroVagabondo shared sign-in card (mirrors Happy Jump) ============ */
+.gv-intro { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.85rem; text-align: left; }
+.gv-key-form { display: flex; gap: 0.5rem; margin: 0 0 0.5rem; }
+.gv-key-input { flex: 1; min-width: 0; padding: 0.75rem 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: 2px; color: var(--text); font-size: 0.95rem; font-family: var(--font-mono, monospace); transition: border-color 0.3s ease; }
+.gv-key-input::placeholder { color: rgba(228, 221, 204, 0.45); }
+.gv-key-input:focus { outline: none; border-color: var(--accent); }
+.gv-look-up { font-family: var(--font-brand); padding: 0.75rem 1.4rem; background: transparent; color: var(--accent); border: 1px solid var(--accent); border-radius: 2px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+.gv-look-up:hover { background: rgba(201, 168, 76, 0.1); color: var(--accent-light); border-color: var(--accent-light); }
+.gv-look-up:disabled { opacity: 0.6; cursor: wait; }
+.gv-find-key { display: block; width: 100%; box-sizing: border-box; font-family: var(--font-brand); padding: 0.7rem 1rem; margin: 0.85rem 0; background: transparent; color: var(--accent); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; text-align: center; text-decoration: none; border: 1px dashed var(--border-gold); border-radius: 2px; transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+.gv-find-key:visited { color: var(--accent); }
+.gv-find-key:hover { background: rgba(201, 168, 76, 0.1); color: var(--accent-light); border-color: var(--accent); }
+.gv-key-note { color: rgba(228, 221, 204, 0.45); font-size: 0.75rem; line-height: 1.5; margin: 0; text-align: left; }
+.gv-key-note a, .gv-key-note a:visited { color: var(--accent); }
+.gv-key-note a:hover { color: var(--accent-light); }
+.gv-tos { margin-top: 1.5rem; text-align: left; container-type: inline-size; }
+.gv-tos-title { font-family: var(--font-brand); color: var(--accent); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; margin: 0 0 0.6rem; }
+.gv-tos-scroll { overflow-x: auto; }
+.gv-tos-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; line-height: 1.45; color: var(--muted); }
+.gv-tos-table th, .gv-tos-table td { border: 1px solid var(--border); padding: 0.5rem; text-align: left; vertical-align: top; }
+.gv-tos-table th { font-family: var(--font-brand); background: var(--bg); color: var(--accent); font-size: 0.58rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; }
+/* Narrow boxes: stack each column as heading-over-text instead of squeezing five columns. */
+@container (max-width: 560px) {
+  .gv-tos-table thead { display: none; }
+  .gv-tos-table, .gv-tos-table tbody, .gv-tos-table tr, .gv-tos-table td { display: block; width: 100%; box-sizing: border-box; }
+  .gv-tos-table td { border-width: 0 0 1px; padding: 0.6rem 0; }
+  .gv-tos-table td::before { content: attr(data-label); display: block; font-family: var(--font-brand); color: var(--accent); font-size: 0.58rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 0.2rem; }
+}
