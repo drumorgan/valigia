@@ -65,7 +65,7 @@ export async function callTornApi(params) {
         5: 'Too many requests — wait a moment',
         10: 'Key owner is in federal jail',
         13: 'Your Torn key is dormant (owner offline >7 days). Log into Torn once, then retry — no need to make a new key.',
-        16: 'Key access too low — delete your current key on Torn and create a new one with the "Create a Custom Key" link on the login screen',
+        16: 'Key access too low — sign in with your GiroVagabondo Suite Key (https://girovagabondo.com/#suite-key)',
         17: 'Torn backend hiccup — scan continues',
       };
       if (critical.includes(code)) {
