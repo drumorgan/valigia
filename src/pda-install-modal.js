@@ -13,12 +13,12 @@ import { getShowIndicators, setShowIndicators } from './pda-prefs.js';
 const SCRIPT_URL = 'https://valigia.girovagabondo.com/valigia-ingest.user.js';
 
 // Two helper links we drop into the API-key step of the install walkthrough.
-// CREATE_KEY_URL is the same pre-configured Torn URL the login screen uses
-// (basic+perks+bazaar+items+market pre-selected, title=Valigia) so a new
-// user gets a Valigia-ready key in one tap. FIND_KEY_URL just drops the
-// user on their existing API key list so they can copy a key they already
-// made. Both open in a new tab so PDA's script editor keeps its progress.
-const CREATE_KEY_URL = 'https://www.torn.com/preferences.php#tab=api?step=addNewKey&user=basic,perks,bazaar&torn=items&market=bazaar,itemmarket&title=Valigia';
+// CREATE_KEY_URL points at the GiroVagabondo Suite Key (one key for every
+// Suite app; its permission union covers everything this script reads), so
+// players keep a single key in Torn Settings. FIND_KEY_URL drops the user on
+// their existing API key list. Both open in a new tab so PDA's script editor
+// keeps its progress.
+const CREATE_KEY_URL = 'https://girovagabondo.com/#suite-key';
 const FIND_KEY_URL = 'https://www.torn.com/preferences.php#tab=api';
 
 // Once a user has opened (or dismissed) the install modal, flip this flag
@@ -168,11 +168,11 @@ function openModal() {
               <div class="pda-key-links">
                 <a class="pda-key-link" href="${CREATE_KEY_URL}" target="_blank" rel="noopener">
                   <span class="pda-key-link-hint">No key yet?</span>
-                  <span class="pda-key-link-action">Create a Valigia API key →</span>
+                  <span class="pda-key-link-action">Create your GiroVagabondo Suite Key →</span>
                 </a>
                 <a class="pda-key-link" href="${FIND_KEY_URL}" target="_blank" rel="noopener">
-                  <span class="pda-key-link-hint">Already have one?</span>
-                  <span class="pda-key-link-action">Find your Torn API keys →</span>
+                  <span class="pda-key-link-hint">Already have your Suite Key?</span>
+                  <span class="pda-key-link-action">Find it on Torn →</span>
                 </a>
               </div>
             </div>
