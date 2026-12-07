@@ -521,6 +521,18 @@ auto-update source (`@updateURL`/`@downloadURL` point at
 `@version` header and deploying is enough to push updates to every
 installed PDA.
 
+### GiroVagabondo Suite handshake (0.57.7)
+
+The Suite userscript (`https://girovagabondo.com/pda/suite.user.js`, repo
+`https://github.com/drumorgan/girovagabondo-pda`) will carry Valigia's PDA
+features as one of its modules. Rule: **while this standalone script is
+installed, it wins.** It sets `<html data-valigia-standalone="<version>">`
+synchronously at the top of the IIFE (before any await), and the Suite's
+Valigia module stays off whenever that attribute is present, telling the
+player in its panel to remove the standalone script to let the Suite take
+over. Don't move the attribute below an `await` or into `dispatch()`: the
+two scripts start at the same time and PDA doesn't guarantee their order.
+
 ### Runners (`dispatch()` routes by URL)
 
 | Page match | Runner | Writes to | Via |

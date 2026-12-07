@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Valigia
 // @namespace    https://valigia.girovagabondo.com/
-// @version      0.57.6
+// @version      0.57.7
 // @description  Crowd-sourced price intelligence for Torn City, inside Torn PDA. Pushes anonymised observations to a shared pool and surfaces deals across six pages: Travel (home best-run board + margin overlays + YATA destination preview), Item Market (watchlist matches + add/edit/remove, lowest bazaar, TornExchange flash deals), Bazaar (deals below market/points value), Items (best trader buy-offers for your inventory), Museum (artifact prices), Points Market. Companion app: https://valigia.girovagabondo.com
 // @author       drumorgan
 // @match        https://www.torn.com/page.php?sid=travel*
@@ -32,7 +32,17 @@
   // stay short), but kept here so anything needing the version at runtime
   // — future diagnostic panels, log() traces, edge-function telemetry —
   // has a single source to read from. Bump alongside @version.
-  const SCRIPT_VERSION = '0.57.6';
+  const SCRIPT_VERSION = '0.57.7';
+
+  // GiroVagabondo Suite handshake. The Suite userscript
+  // (girovagabondo.com/pda/suite.user.js, repo drumorgan/girovagabondo-pda)
+  // will carry Valigia's features too. While THIS standalone script is
+  // installed, it wins: the Suite reads this attribute and keeps its own
+  // Valigia features off, so nothing draws twice. Set first thing, before
+  // any await, so the Suite sees it however PDA orders the two scripts.
+  try {
+    document.documentElement.setAttribute('data-valigia-standalone', SCRIPT_VERSION);
+  } catch (_) { /* documentElement always exists at document-end */ }
 
   const INGEST_URL =
     'https://vtslzplzlxdptpvxtanz.supabase.co/functions/v1/ingest-travel-shop';
