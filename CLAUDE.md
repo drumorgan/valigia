@@ -530,7 +530,16 @@ installed, it wins.** It sets `<html data-valigia-standalone="<version>">`
 synchronously at the top of the IIFE (before any await), and the Suite's
 Valigia module stays off whenever that attribute is present, telling the
 player in its panel to remove the standalone script to let the Suite take
-over. Don't move the attribute below an `await` or into `dispatch()`: the
+over.
+
+Since Dec 2026 the website's **PDA overlay** install walkthrough
+(`src/pda-install-modal.js`) hands out the **Suite** script URL
+(`https://girovagabondo.com/pda/suite.user.js`), not this file, and tells
+existing players to swap. This file is still served and still auto-updates
+for everyone who has it. Any change made here reaches Suite users only after
+`npm run sync-valigia` + a version bump in the girovagabondo-pda repo. Inside
+the Suite, the V button is not mounted (the overlays switch is in the GV
+panel and writes the same `pda_prefs.show_indicators`). Don't move the attribute below an `await` or into `dispatch()`: the
 two scripts start at the same time and PDA doesn't guarantee their order.
 
 ### Runners (`dispatch()` routes by URL)

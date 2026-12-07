@@ -10,7 +10,13 @@ import { safeSetItem } from './storage.js';
 import { getPlayerId } from './auth.js';
 import { getShowIndicators, setShowIndicators } from './pda-prefs.js';
 
-const SCRIPT_URL = 'https://valigia.girovagabondo.com/valigia-ingest.user.js';
+// Since Dec 2026 Valigia's PDA features ship inside the GiroVagabondo Suite
+// userscript (repo drumorgan/girovagabondo-pda), which carries every Suite
+// app behind one gold "GV" button. The standalone script at
+// valigia.girovagabondo.com/valigia-ingest.user.js still works and keeps
+// auto-updating for people who already have it; new installs get the Suite.
+const SCRIPT_URL = 'https://girovagabondo.com/pda/suite.user.js';
+const OLD_SCRIPT_NAME = 'Valigia';
 
 // Two helper links we drop into the API-key step of the install walkthrough.
 // CREATE_KEY_URL points at the GiroVagabondo Suite Key (one key for every
@@ -111,13 +117,27 @@ function openModal() {
       <div class="pda-modal-body">
         <p class="pda-modal-intro">
           Run Valigia's profit data <em>inside</em> Torn's travel shop page — no
-          tab switching, no mental math.
+          tab switching, no mental math. It comes in the
+          <strong>GiroVagabondo Suite</strong> script: one install carries every
+          GiroVagabondo Torn app, and a gold <strong>GV</strong> button on every
+          Torn page lets you switch each one on or off.
         </p>
+
+        <div class="pda-key-hint pda-old-script-note">
+          <div class="pda-key-hint-intro">
+            <strong>Already have the old ${OLD_SCRIPT_NAME} script?</strong>
+            Add the Suite below, then delete the old one in Manage Scripts.
+            Until you do, the old one keeps working and the Suite stays out of
+            its way, so nothing shows twice.
+          </div>
+        </div>
 
         <div class="pda-pref-block" id="pda-pref-block" hidden>
           <h3 class="pda-section-title">Overlay display</h3>
           <p class="pda-pref-desc">
-            Already installed? Choose what the overlay does on your PDA.
+            Already installed? Choose what the overlay does on your PDA. It's
+            the same setting as <strong>Show price overlays</strong> in the GV
+            panel (or the old script's V button).
             Hiding the indicators keeps every scrape feeding the shared
             price pool — you just won't see the bars, badges, or toasts.
           </p>
@@ -179,6 +199,7 @@ function openModal() {
           </li>
           <li>Tap <strong>Load</strong></li>
           <li>Fly to any destination — the overlay appears automatically on the shop page</li>
+          <li>Tap the gold <strong>GV</strong> button on any Torn page to switch overlays or other GiroVagabondo apps on or off</li>
         </ol>
       </div>
       <div class="pda-modal-footer">
