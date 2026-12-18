@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Valigia
 // @namespace    https://valigia.girovagabondo.com/
-// @version      0.57.7
+// @version      0.57.8
 // @description  Crowd-sourced price intelligence for Torn City, inside Torn PDA. Pushes anonymised observations to a shared pool and surfaces deals across six pages: Travel (home best-run board + margin overlays + YATA destination preview), Item Market (watchlist matches + add/edit/remove, lowest bazaar, TornExchange flash deals), Bazaar (deals below market/points value), Items (best trader buy-offers for your inventory), Museum (artifact prices), Points Market. Companion app: https://valigia.girovagabondo.com
 // @author       drumorgan
 // @match        https://www.torn.com/page.php?sid=travel*
@@ -32,7 +32,7 @@
   // stay short), but kept here so anything needing the version at runtime
   // — future diagnostic panels, log() traces, edge-function telemetry —
   // has a single source to read from. Bump alongside @version.
-  const SCRIPT_VERSION = '0.57.7';
+  const SCRIPT_VERSION = '0.57.8';
 
   // GiroVagabondo Suite handshake. The Suite userscript
   // (girovagabondo.com/pda/suite.user.js, repo drumorgan/girovagabondo-pda)
@@ -349,7 +349,10 @@
   }
 
   function renderParseMismatchPanel() {
-    if (indicatorsHidden) return;
+    // Debug only (player report 2026-12-17: the panel popped up for players
+    // abroad and filled the screen). Inside the GiroVagabondo Suite, DEBUG
+    // follows the GV panel's Diagnostics switch.
+    if (!DEBUG || indicatorsHidden) return;
     if (parseMismatches.length === 0) return;
     const existing = document.getElementById('valigia-parse-mismatch-panel');
     if (existing) existing.remove();
